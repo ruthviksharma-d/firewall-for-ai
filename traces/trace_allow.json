@@ -1,0 +1,696 @@
+{
+  "scan_id": "df3d7923-36da-4340-8496-d9364b29f4cc",
+  "user_id": "39bf555e-5805-43a7-9b07-653bfb8870fd",
+  "user_name": "Neha Gupta",
+  "user_email": "neha.gupta@acme.com",
+  "user_department": "Legal",
+  "target_ai": "Claude",
+  "prompt_length": 93,
+  "file_count": 0,
+  "total_analyzers": 8,
+  "analyzers_succeeded": 8,
+  "analyzers_failed": 0,
+  "analyzers_skipped": 0,
+  "risk_score": 8,
+  "severity": "LOW",
+  "decision": "ALLOW",
+  "execution_time_ms": 0.0,
+  "summary": {
+    "user": {
+      "id": "39bf555e-5805-43a7-9b07-653bfb8870fd",
+      "name": "Neha Gupta",
+      "email": "neha.gupta@acme.com"
+    },
+    "scan_id": "df3d7923-36da-4340-8496-d9364b29f4cc",
+    "decision": "ALLOW",
+    "evidence": [
+      {
+        "end": null,
+        "label": "INVESTIGATION_CONTEXT",
+        "start": null,
+        "detector": "context",
+        "location": "system",
+        "metadata": {
+          "user_id": "39bf555e-5805-43a7-9b07-653bfb8870fd",
+          "target_ai": "Claude",
+          "file_count": 0,
+          "file_names": [],
+          "user_email": "neha.gupta@acme.com",
+          "prompt_length": 93
+        },
+        "severity": "NONE",
+        "confidence": 1.0,
+        "value_preview": "user=neha.gupta@acme.com | target=Claude | files=0"
+      },
+      {
+        "end": 66,
+        "label": "EMAIL",
+        "start": 46,
+        "detector": "regex_pii",
+        "location": "prompt",
+        "metadata": {},
+        "severity": "LOW",
+        "confidence": 0.14,
+        "value_preview": "alic************.com"
+      },
+      {
+        "end": 92,
+        "label": "PHONE_NUMBER",
+        "start": 77,
+        "detector": "regex_pii",
+        "location": "prompt",
+        "metadata": {},
+        "severity": "LOW",
+        "confidence": 0.14,
+        "value_preview": "****2834"
+      },
+      {
+        "end": null,
+        "label": "RISK_CONTRIBUTION",
+        "start": null,
+        "detector": "risk_fusion",
+        "location": "risk_engine",
+        "metadata": {
+          "weight": 0.6,
+          "analyzer": "PII Agent",
+          "raw_score": 14,
+          "contribution": 8.4
+        },
+        "severity": "LOW",
+        "confidence": 0.2,
+        "value_preview": "PII Agent: raw=14 \u00d7 weight=0.6 = 8.4"
+      },
+      {
+        "end": null,
+        "label": "FINAL_DECISION",
+        "start": null,
+        "detector": "decision",
+        "location": "decision_engine",
+        "metadata": {
+          "risk": "LOW",
+          "score": 8,
+          "action": "ALLOW",
+          "reason": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+          "policy_name": null,
+          "policy_triggered": false,
+          "triggered_rules_count": 1
+        },
+        "severity": "LOW",
+        "confidence": 1.0,
+        "value_preview": "ALLOW | risk=LOW | score=8"
+      }
+    ],
+    "analyzers": [
+      {
+        "name": "Context Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Context established: user=neha.gupta@acme.com, target=Claude, prompt_length=93, files=0",
+        "severity": "NONE",
+        "confidence": 1.0,
+        "internal_name": "ContextAnalyzer",
+        "evidence_count": 1,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "File Intelligence Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "No files uploaded \u2014 file analysis skipped.",
+        "severity": "NONE",
+        "confidence": 1.0,
+        "internal_name": "FileIntelAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "PII Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "PII Agent: Found 2 evidence item(s), severity=LOW.",
+        "severity": "LOW",
+        "confidence": 0.14,
+        "internal_name": "PiiAnalyzer",
+        "evidence_count": 2,
+        "findings_count": 1,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Secrets Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Secrets Agent: No issues found.",
+        "severity": "NONE",
+        "confidence": 0.0,
+        "internal_name": "SecretsAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Prompt Injection Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Prompt Injection Agent: No issues found.",
+        "severity": "NONE",
+        "confidence": 0.0,
+        "internal_name": "InjectionAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Compliance Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "No company keywords found. No policies triggered.",
+        "severity": "NONE",
+        "confidence": 0.0,
+        "internal_name": "ComplianceAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Risk Fusion Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+        "severity": "LOW",
+        "confidence": 0.08,
+        "internal_name": "RiskFusionAnalyzer",
+        "evidence_count": 1,
+        "findings_count": 1,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Decision Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Decision: ALLOW (risk=LOW, score=8). Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+        "severity": "LOW",
+        "confidence": 0.08,
+        "internal_name": "DecisionAnalyzer",
+        "evidence_count": 1,
+        "findings_count": 1,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      }
+    ],
+    "reasoning": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+    "target_ai": "Claude",
+    "file_count": 0,
+    "risk_level": "LOW",
+    "risk_score": 8,
+    "top_findings": [
+      {
+        "score": 14,
+        "reason": "Regex PII detected: EMAIL, PHONE_NUMBER.",
+        "detector": "regex_pii",
+        "severity": "LOW"
+      },
+      {
+        "score": 8,
+        "reason": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+        "detector": "risk_fusion",
+        "severity": "LOW"
+      },
+      {
+        "score": 8,
+        "reason": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+        "detector": "decision",
+        "severity": "LOW"
+      }
+    ],
+    "file_findings": [],
+    "timeline_events": 19,
+    "overall_confidence": 0.288,
+    "total_execution_ms": 0.0
+  },
+  "created_at": "2026-08-05T17:41:13",
+  "analyzer_execution_order": [
+    "ContextAnalyzer",
+    "FileIntelAnalyzer",
+    "PiiAnalyzer",
+    "SecretsAnalyzer",
+    "InjectionAnalyzer",
+    "ComplianceAnalyzer",
+    "RiskFusionAnalyzer",
+    "DecisionAnalyzer"
+  ],
+  "agent_executions": [
+    {
+      "id": "21fb3960-2e86-45aa-9f21-dcfc8a81c311",
+      "agent_name": "PiiAnalyzer",
+      "display_name": "PII Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.14,
+      "severity": "LOW",
+      "recommendation": "ALLOW",
+      "summary": "PII Agent: Found 2 evidence item(s), severity=LOW.",
+      "error": null,
+      "findings": [
+        {
+          "score": 14,
+          "reason": "Regex PII detected: EMAIL, PHONE_NUMBER.",
+          "matches": [
+            {
+              "end": 66,
+              "label": "EMAIL",
+              "start": 46,
+              "value_preview": "alic************.com"
+            },
+            {
+              "end": 92,
+              "label": "PHONE_NUMBER",
+              "start": 77,
+              "value_preview": "****2834"
+            }
+          ],
+          "detector": "regex_pii",
+          "severity": "LOW"
+        }
+      ],
+      "evidence": [
+        {
+          "end": 66,
+          "label": "EMAIL",
+          "start": 46,
+          "detector": "regex_pii",
+          "location": "prompt",
+          "metadata": {},
+          "severity": "LOW",
+          "confidence": 0.14,
+          "value_preview": "alic************.com"
+        },
+        {
+          "end": 92,
+          "label": "PHONE_NUMBER",
+          "start": 77,
+          "detector": "regex_pii",
+          "location": "prompt",
+          "metadata": {},
+          "severity": "LOW",
+          "confidence": 0.14,
+          "value_preview": "****2834"
+        }
+      ]
+    },
+    {
+      "id": "296b899a-1dd6-450f-a482-decb03661df2",
+      "agent_name": "RiskFusionAnalyzer",
+      "display_name": "Risk Fusion Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.08,
+      "severity": "LOW",
+      "recommendation": "ALLOW",
+      "summary": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+      "error": null,
+      "findings": [
+        {
+          "score": 8,
+          "reason": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+          "matches": [],
+          "detector": "risk_fusion",
+          "severity": "LOW"
+        }
+      ],
+      "evidence": [
+        {
+          "end": null,
+          "label": "RISK_CONTRIBUTION",
+          "start": null,
+          "detector": "risk_fusion",
+          "location": "risk_engine",
+          "metadata": {
+            "weight": 0.6,
+            "analyzer": "PII Agent",
+            "raw_score": 14,
+            "contribution": 8.4
+          },
+          "severity": "LOW",
+          "confidence": 0.2,
+          "value_preview": "PII Agent: raw=14 \u00d7 weight=0.6 = 8.4"
+        }
+      ]
+    },
+    {
+      "id": "3ee7f50a-5cd1-43a2-95a8-af8d1fbdb05f",
+      "agent_name": "InjectionAnalyzer",
+      "display_name": "Prompt Injection Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Prompt Injection Agent: No issues found.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "9a162a8b-caeb-47fe-860f-e6c960636650",
+      "agent_name": "ComplianceAnalyzer",
+      "display_name": "Compliance Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "No company keywords found. No policies triggered.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "b7686bd2-2847-4460-92c5-bb0e877dd4f8",
+      "agent_name": "SecretsAnalyzer",
+      "display_name": "Secrets Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Secrets Agent: No issues found.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "d0237e2c-0960-4389-9845-b6d52b04e1c5",
+      "agent_name": "ContextAnalyzer",
+      "display_name": "Context Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Context established: user=neha.gupta@acme.com, target=Claude, prompt_length=93, files=0",
+      "error": null,
+      "findings": [],
+      "evidence": [
+        {
+          "end": null,
+          "label": "INVESTIGATION_CONTEXT",
+          "start": null,
+          "detector": "context",
+          "location": "system",
+          "metadata": {
+            "user_id": "39bf555e-5805-43a7-9b07-653bfb8870fd",
+            "target_ai": "Claude",
+            "file_count": 0,
+            "file_names": [],
+            "user_email": "neha.gupta@acme.com",
+            "prompt_length": 93
+          },
+          "severity": "NONE",
+          "confidence": 1.0,
+          "value_preview": "user=neha.gupta@acme.com | target=Claude | files=0"
+        }
+      ]
+    },
+    {
+      "id": "d94e9594-4719-40ce-80f4-c8a3bd4beba4",
+      "agent_name": "DecisionAnalyzer",
+      "display_name": "Decision Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.08,
+      "severity": "LOW",
+      "recommendation": "ALLOW",
+      "summary": "Decision: ALLOW (risk=LOW, score=8). Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+      "error": null,
+      "findings": [
+        {
+          "score": 8,
+          "reason": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+          "matches": [],
+          "detector": "decision",
+          "severity": "LOW"
+        }
+      ],
+      "evidence": [
+        {
+          "end": null,
+          "label": "FINAL_DECISION",
+          "start": null,
+          "detector": "decision",
+          "location": "decision_engine",
+          "metadata": {
+            "risk": "LOW",
+            "score": 8,
+            "action": "ALLOW",
+            "reason": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent.",
+            "policy_name": null,
+            "policy_triggered": false,
+            "triggered_rules_count": 1
+          },
+          "severity": "LOW",
+          "confidence": 1.0,
+          "value_preview": "ALLOW | risk=LOW | score=8"
+        }
+      ]
+    },
+    {
+      "id": "de41c747-ac56-45ac-8a85-b60c3f642a60",
+      "agent_name": "FileIntelAnalyzer",
+      "display_name": "File Intelligence Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "No files uploaded \u2014 file analysis skipped.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    }
+  ],
+  "timeline": [
+    {
+      "id": "0b51549c-d086-4eb3-af89-9413f968f3ac",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "ContextAnalyzer",
+      "message": "ContextAnalyzer finished \u2014 severity=NONE, evidence=1, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 1.0,
+        "evidence_count": 1
+      }
+    },
+    {
+      "id": "27097dec-4663-4917-84d2-31f8e97da9e6",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "InjectionAnalyzer",
+      "message": "InjectionAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 0.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "2d5c73a4-1a40-4c37-9951-ef460d4f7986",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "DecisionAnalyzer",
+      "message": "DecisionAnalyzer finished \u2014 severity=LOW, evidence=1, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "LOW",
+        "confidence": 0.08,
+        "evidence_count": 1
+      }
+    },
+    {
+      "id": "48e56053-370b-4ea1-8ee4-d02ee37af78e",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "RiskFusionAnalyzer",
+      "message": "RiskFusionAnalyzer finished \u2014 severity=LOW, evidence=1, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "LOW",
+        "confidence": 0.08,
+        "evidence_count": 1
+      }
+    },
+    {
+      "id": "56cd94a3-7f82-41dc-bba9-0340d8d5df41",
+      "event_type": "analyzer_started",
+      "analyzer_name": "ComplianceAnalyzer",
+      "message": "ComplianceAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "5889618d-1bee-497f-8741-3d24f250ef8e",
+      "event_type": "analyzer_started",
+      "analyzer_name": "InjectionAnalyzer",
+      "message": "InjectionAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "6e8e238f-7a21-42c7-8659-d533cb34ea33",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "ComplianceAnalyzer",
+      "message": "ComplianceAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 0.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "7875fa15-023c-4d88-bbfc-2d2bf12c48bd",
+      "event_type": "analyzer_started",
+      "analyzer_name": "RiskFusionAnalyzer",
+      "message": "RiskFusionAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "7aedb478-380b-4675-8c77-514c715701b5",
+      "event_type": "analyzer_started",
+      "analyzer_name": "DecisionAnalyzer",
+      "message": "DecisionAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "7be3df19-91a2-4d85-929d-3343a1b5fe9b",
+      "event_type": "decision_made",
+      "analyzer_name": null,
+      "message": "Final decision: ALLOW (score=8, risk=LOW)",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {
+        "risk": "LOW",
+        "score": 8,
+        "action": "ALLOW",
+        "reason": "Weighted risk score: 8/100 (severity=LOW). Top contributors: PII Agent."
+      }
+    },
+    {
+      "id": "7c40acf2-3b06-4759-88f7-499c5744bb25",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "PiiAnalyzer",
+      "message": "PiiAnalyzer finished \u2014 severity=LOW, evidence=2, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "LOW",
+        "confidence": 0.14,
+        "evidence_count": 2
+      }
+    },
+    {
+      "id": "8ac55aa4-855f-4125-bc4e-99c746f3ce72",
+      "event_type": "analyzer_started",
+      "analyzer_name": "SecretsAnalyzer",
+      "message": "SecretsAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "8c9ed3a6-e953-4e98-97f6-439bd8400129",
+      "event_type": "investigation_end",
+      "analyzer_name": null,
+      "message": "Investigation complete \u2014 decision: ALLOW",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 16.0,
+      "metadata": {
+        "decision": "ALLOW",
+        "risk_score": 8
+      }
+    },
+    {
+      "id": "a8a77ff0-e7fa-410b-a7f1-95bf45cb8566",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "FileIntelAnalyzer",
+      "message": "FileIntelAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 1.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "aff1bb7b-3d85-43d1-bce9-1bbce92843a6",
+      "event_type": "analyzer_started",
+      "analyzer_name": "PiiAnalyzer",
+      "message": "PiiAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "c51cfa6e-36e9-4713-929a-95355b886346",
+      "event_type": "analyzer_started",
+      "analyzer_name": "ContextAnalyzer",
+      "message": "ContextAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "ca352ae6-32f2-4d16-b742-9164c8cd1acd",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "SecretsAnalyzer",
+      "message": "SecretsAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 0.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "e56f17e2-d522-4c58-aa99-8a74e6cf2a5f",
+      "event_type": "analyzer_started",
+      "analyzer_name": "FileIntelAnalyzer",
+      "message": "FileIntelAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "ffaa309a-b4cc-4d85-8718-6a527174de55",
+      "event_type": "investigation_start",
+      "analyzer_name": null,
+      "message": "Investigation started for user neha.gupta@acme.com on Claude",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {
+        "scan_id": "df3d7923-36da-4340-8496-d9364b29f4cc",
+        "file_count": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,804 @@
+{
+  "scan_id": "0203ebf2-6dc2-4fb0-bdef-d9712803f674",
+  "user_id": "39bf555e-5805-43a7-9b07-653bfb8870fd",
+  "user_name": "Neha Gupta",
+  "user_email": "neha.gupta@acme.com",
+  "user_department": "Legal",
+  "target_ai": "Claude",
+  "prompt_length": 106,
+  "file_count": 0,
+  "total_analyzers": 8,
+  "analyzers_succeeded": 8,
+  "analyzers_failed": 0,
+  "analyzers_skipped": 0,
+  "risk_score": 40,
+  "severity": "MEDIUM",
+  "decision": "WARN",
+  "execution_time_ms": 15.0,
+  "summary": {
+    "user": {
+      "id": "39bf555e-5805-43a7-9b07-653bfb8870fd",
+      "name": "Neha Gupta",
+      "email": "neha.gupta@acme.com"
+    },
+    "scan_id": "0203ebf2-6dc2-4fb0-bdef-d9712803f674",
+    "decision": "WARN",
+    "evidence": [
+      {
+        "end": null,
+        "label": "INVESTIGATION_CONTEXT",
+        "start": null,
+        "detector": "context",
+        "location": "system",
+        "metadata": {
+          "user_id": "39bf555e-5805-43a7-9b07-653bfb8870fd",
+          "target_ai": "Claude",
+          "file_count": 0,
+          "file_names": [],
+          "user_email": "neha.gupta@acme.com",
+          "prompt_length": 106
+        },
+        "severity": "NONE",
+        "confidence": 1.0,
+        "value_preview": "user=neha.gupta@acme.com | target=Claude | files=0"
+      },
+      {
+        "end": 47,
+        "label": "EMAIL",
+        "start": 26,
+        "detector": "regex_pii",
+        "location": "prompt",
+        "metadata": {},
+        "severity": "LOW",
+        "confidence": 0.14,
+        "value_preview": "priy*************.com"
+      },
+      {
+        "end": 79,
+        "label": "PHONE_NUMBER",
+        "start": 64,
+        "detector": "regex_pii",
+        "location": "prompt",
+        "metadata": {},
+        "severity": "LOW",
+        "confidence": 0.14,
+        "value_preview": "****2834"
+      },
+      {
+        "end": 105,
+        "label": "COMPANY_KEYWORD",
+        "start": 90,
+        "detector": "company_keyword",
+        "location": "prompt",
+        "metadata": {},
+        "severity": "HIGH",
+        "confidence": 0.4,
+        "value_preview": "Project Phoenix"
+      },
+      {
+        "end": null,
+        "label": "POLICY_TRIGGERED",
+        "start": null,
+        "detector": "policy",
+        "location": "policy_engine",
+        "metadata": {
+          "action": "WARN",
+          "reason": "Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'.",
+          "policy_id": "530d8267-f6d8-4123-8677-7451ada49ce0",
+          "policy_name": "Block Confidential Company Terms"
+        },
+        "severity": "HIGH",
+        "confidence": 1.0,
+        "value_preview": "Policy: Block Confidential Company Terms"
+      },
+      {
+        "end": null,
+        "label": "RISK_CONTRIBUTION",
+        "start": null,
+        "detector": "risk_fusion",
+        "location": "risk_engine",
+        "metadata": {
+          "weight": 0.8,
+          "analyzer": "Compliance Agent",
+          "raw_score": 40,
+          "contribution": 32.0
+        },
+        "severity": "MEDIUM",
+        "confidence": 0.4,
+        "value_preview": "Compliance Agent: raw=40 \u00d7 weight=0.8 = 32.0"
+      },
+      {
+        "end": null,
+        "label": "RISK_CONTRIBUTION",
+        "start": null,
+        "detector": "risk_fusion",
+        "location": "risk_engine",
+        "metadata": {
+          "weight": 0.6,
+          "analyzer": "PII Agent",
+          "raw_score": 14,
+          "contribution": 8.4
+        },
+        "severity": "MEDIUM",
+        "confidence": 0.4,
+        "value_preview": "PII Agent: raw=14 \u00d7 weight=0.6 = 8.4"
+      },
+      {
+        "end": null,
+        "label": "FINAL_DECISION",
+        "start": null,
+        "detector": "decision",
+        "location": "decision_engine",
+        "metadata": {
+          "risk": "MEDIUM",
+          "score": 40,
+          "action": "WARN",
+          "reason": "Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'.",
+          "policy_name": "Block Confidential Company Terms",
+          "policy_triggered": true,
+          "triggered_rules_count": 2
+        },
+        "severity": "MEDIUM",
+        "confidence": 1.0,
+        "value_preview": "WARN | risk=MEDIUM | score=40"
+      }
+    ],
+    "analyzers": [
+      {
+        "name": "Context Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Context established: user=neha.gupta@acme.com, target=Claude, prompt_length=106, files=0",
+        "severity": "NONE",
+        "confidence": 1.0,
+        "internal_name": "ContextAnalyzer",
+        "evidence_count": 1,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 15.0
+      },
+      {
+        "name": "File Intelligence Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "No files uploaded \u2014 file analysis skipped.",
+        "severity": "NONE",
+        "confidence": 1.0,
+        "internal_name": "FileIntelAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "PII Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "PII Agent: Found 2 evidence item(s), severity=LOW.",
+        "severity": "LOW",
+        "confidence": 0.14,
+        "internal_name": "PiiAnalyzer",
+        "evidence_count": 2,
+        "findings_count": 1,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Secrets Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Secrets Agent: No issues found.",
+        "severity": "NONE",
+        "confidence": 0.0,
+        "internal_name": "SecretsAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Prompt Injection Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Prompt Injection Agent: No issues found.",
+        "severity": "NONE",
+        "confidence": 0.0,
+        "internal_name": "InjectionAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Compliance Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Company keywords detected. Policy 'Block Confidential Company Terms' triggered \u2192 WARN.",
+        "severity": "HIGH",
+        "confidence": 0.4,
+        "internal_name": "ComplianceAnalyzer",
+        "evidence_count": 2,
+        "findings_count": 1,
+        "recommendation": "REDACT",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Risk Fusion Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Weighted risk score: 40/100 (severity=MEDIUM). Top contributors: PII Agent, Compliance Agent.",
+        "severity": "MEDIUM",
+        "confidence": 0.4,
+        "internal_name": "RiskFusionAnalyzer",
+        "evidence_count": 2,
+        "findings_count": 1,
+        "recommendation": "WARN",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Decision Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Decision: WARN (risk=MEDIUM, score=40). Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'.",
+        "severity": "MEDIUM",
+        "confidence": 0.4,
+        "internal_name": "DecisionAnalyzer",
+        "evidence_count": 1,
+        "findings_count": 1,
+        "recommendation": "WARN",
+        "execution_time_ms": 0.0
+      }
+    ],
+    "reasoning": "Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'.",
+    "target_ai": "Claude",
+    "file_count": 0,
+    "risk_level": "MEDIUM",
+    "risk_score": 40,
+    "top_findings": [
+      {
+        "score": 40,
+        "reason": "Company-sensitive terms found: Project Phoenix.",
+        "detector": "company_keyword",
+        "severity": "HIGH"
+      },
+      {
+        "score": 40,
+        "reason": "Weighted risk score: 40/100 (severity=MEDIUM). Top contributors: PII Agent, Compliance Agent.",
+        "detector": "risk_fusion",
+        "severity": "MEDIUM"
+      },
+      {
+        "score": 40,
+        "reason": "Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'.",
+        "detector": "decision",
+        "severity": "MEDIUM"
+      },
+      {
+        "score": 14,
+        "reason": "Regex PII detected: EMAIL, PHONE_NUMBER.",
+        "detector": "regex_pii",
+        "severity": "LOW"
+      }
+    ],
+    "file_findings": [],
+    "timeline_events": 19,
+    "overall_confidence": 0.417,
+    "total_execution_ms": 15.0
+  },
+  "created_at": "2026-08-05T17:14:17",
+  "analyzer_execution_order": [
+    "ContextAnalyzer",
+    "FileIntelAnalyzer",
+    "PiiAnalyzer",
+    "SecretsAnalyzer",
+    "InjectionAnalyzer",
+    "ComplianceAnalyzer",
+    "RiskFusionAnalyzer",
+    "DecisionAnalyzer"
+  ],
+  "agent_executions": [
+    {
+      "id": "133828b7-e188-4bba-a8d8-eeb0f082d6c5",
+      "agent_name": "FileIntelAnalyzer",
+      "display_name": "File Intelligence Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "No files uploaded \u2014 file analysis skipped.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "49ab2e47-733f-4078-81e5-f6b3efb8f23e",
+      "agent_name": "PiiAnalyzer",
+      "display_name": "PII Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.14,
+      "severity": "LOW",
+      "recommendation": "ALLOW",
+      "summary": "PII Agent: Found 2 evidence item(s), severity=LOW.",
+      "error": null,
+      "findings": [
+        {
+          "score": 14,
+          "reason": "Regex PII detected: EMAIL, PHONE_NUMBER.",
+          "matches": [
+            {
+              "end": 47,
+              "label": "EMAIL",
+              "start": 26,
+              "value_preview": "priy*************.com"
+            },
+            {
+              "end": 79,
+              "label": "PHONE_NUMBER",
+              "start": 64,
+              "value_preview": "****2834"
+            }
+          ],
+          "detector": "regex_pii",
+          "severity": "LOW"
+        }
+      ],
+      "evidence": [
+        {
+          "end": 47,
+          "label": "EMAIL",
+          "start": 26,
+          "detector": "regex_pii",
+          "location": "prompt",
+          "metadata": {},
+          "severity": "LOW",
+          "confidence": 0.14,
+          "value_preview": "priy*************.com"
+        },
+        {
+          "end": 79,
+          "label": "PHONE_NUMBER",
+          "start": 64,
+          "detector": "regex_pii",
+          "location": "prompt",
+          "metadata": {},
+          "severity": "LOW",
+          "confidence": 0.14,
+          "value_preview": "****2834"
+        }
+      ]
+    },
+    {
+      "id": "665d7381-1532-4beb-a5e5-ed8861e2901e",
+      "agent_name": "ComplianceAnalyzer",
+      "display_name": "Compliance Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.4,
+      "severity": "HIGH",
+      "recommendation": "REDACT",
+      "summary": "Company keywords detected. Policy 'Block Confidential Company Terms' triggered \u2192 WARN.",
+      "error": null,
+      "findings": [
+        {
+          "score": 40,
+          "reason": "Company-sensitive terms found: Project Phoenix.",
+          "matches": [
+            {
+              "end": 105,
+              "label": "COMPANY_KEYWORD",
+              "start": 90,
+              "value_preview": "Project Phoenix"
+            }
+          ],
+          "detector": "company_keyword",
+          "severity": "HIGH"
+        }
+      ],
+      "evidence": [
+        {
+          "end": 105,
+          "label": "COMPANY_KEYWORD",
+          "start": 90,
+          "detector": "company_keyword",
+          "location": "prompt",
+          "metadata": {},
+          "severity": "HIGH",
+          "confidence": 0.4,
+          "value_preview": "Project Phoenix"
+        },
+        {
+          "end": null,
+          "label": "POLICY_TRIGGERED",
+          "start": null,
+          "detector": "policy",
+          "location": "policy_engine",
+          "metadata": {
+            "action": "WARN",
+            "reason": "Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'.",
+            "policy_id": "530d8267-f6d8-4123-8677-7451ada49ce0",
+            "policy_name": "Block Confidential Company Terms"
+          },
+          "severity": "HIGH",
+          "confidence": 1.0,
+          "value_preview": "Policy: Block Confidential Company Terms"
+        }
+      ]
+    },
+    {
+      "id": "6ca7323d-faa2-42fa-9690-5294335f6551",
+      "agent_name": "DecisionAnalyzer",
+      "display_name": "Decision Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.4,
+      "severity": "MEDIUM",
+      "recommendation": "WARN",
+      "summary": "Decision: WARN (risk=MEDIUM, score=40). Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'.",
+      "error": null,
+      "findings": [
+        {
+          "score": 40,
+          "reason": "Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'.",
+          "matches": [],
+          "detector": "decision",
+          "severity": "MEDIUM"
+        }
+      ],
+      "evidence": [
+        {
+          "end": null,
+          "label": "FINAL_DECISION",
+          "start": null,
+          "detector": "decision",
+          "location": "decision_engine",
+          "metadata": {
+            "risk": "MEDIUM",
+            "score": 40,
+            "action": "WARN",
+            "reason": "Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'.",
+            "policy_name": "Block Confidential Company Terms",
+            "policy_triggered": true,
+            "triggered_rules_count": 2
+          },
+          "severity": "MEDIUM",
+          "confidence": 1.0,
+          "value_preview": "WARN | risk=MEDIUM | score=40"
+        }
+      ]
+    },
+    {
+      "id": "8189870b-deb6-4933-8c1e-ac2a1aa4908e",
+      "agent_name": "SecretsAnalyzer",
+      "display_name": "Secrets Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Secrets Agent: No issues found.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "a3cc77f9-84fe-4a63-a5b6-15575577a745",
+      "agent_name": "InjectionAnalyzer",
+      "display_name": "Prompt Injection Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Prompt Injection Agent: No issues found.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "cf74c781-4691-4eec-b7be-443759260f63",
+      "agent_name": "ContextAnalyzer",
+      "display_name": "Context Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 15.0,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Context established: user=neha.gupta@acme.com, target=Claude, prompt_length=106, files=0",
+      "error": null,
+      "findings": [],
+      "evidence": [
+        {
+          "end": null,
+          "label": "INVESTIGATION_CONTEXT",
+          "start": null,
+          "detector": "context",
+          "location": "system",
+          "metadata": {
+            "user_id": "39bf555e-5805-43a7-9b07-653bfb8870fd",
+            "target_ai": "Claude",
+            "file_count": 0,
+            "file_names": [],
+            "user_email": "neha.gupta@acme.com",
+            "prompt_length": 106
+          },
+          "severity": "NONE",
+          "confidence": 1.0,
+          "value_preview": "user=neha.gupta@acme.com | target=Claude | files=0"
+        }
+      ]
+    },
+    {
+      "id": "d314fb6a-2f93-4ae0-9470-61c3b63339ea",
+      "agent_name": "RiskFusionAnalyzer",
+      "display_name": "Risk Fusion Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.4,
+      "severity": "MEDIUM",
+      "recommendation": "WARN",
+      "summary": "Weighted risk score: 40/100 (severity=MEDIUM). Top contributors: PII Agent, Compliance Agent.",
+      "error": null,
+      "findings": [
+        {
+          "score": 40,
+          "reason": "Weighted risk score: 40/100 (severity=MEDIUM). Top contributors: PII Agent, Compliance Agent.",
+          "matches": [],
+          "detector": "risk_fusion",
+          "severity": "MEDIUM"
+        }
+      ],
+      "evidence": [
+        {
+          "end": null,
+          "label": "RISK_CONTRIBUTION",
+          "start": null,
+          "detector": "risk_fusion",
+          "location": "risk_engine",
+          "metadata": {
+            "weight": 0.8,
+            "analyzer": "Compliance Agent",
+            "raw_score": 40,
+            "contribution": 32.0
+          },
+          "severity": "MEDIUM",
+          "confidence": 0.4,
+          "value_preview": "Compliance Agent: raw=40 \u00d7 weight=0.8 = 32.0"
+        },
+        {
+          "end": null,
+          "label": "RISK_CONTRIBUTION",
+          "start": null,
+          "detector": "risk_fusion",
+          "location": "risk_engine",
+          "metadata": {
+            "weight": 0.6,
+            "analyzer": "PII Agent",
+            "raw_score": 14,
+            "contribution": 8.4
+          },
+          "severity": "MEDIUM",
+          "confidence": 0.4,
+          "value_preview": "PII Agent: raw=14 \u00d7 weight=0.6 = 8.4"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "07befeec-6901-4b48-8f73-04ccac0ef4cb",
+      "event_type": "investigation_start",
+      "analyzer_name": null,
+      "message": "Investigation started for user neha.gupta@acme.com on Claude",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {
+        "scan_id": "0203ebf2-6dc2-4fb0-bdef-d9712803f674",
+        "file_count": 0
+      }
+    },
+    {
+      "id": "0816152b-ddeb-48af-b2c3-978285dc8903",
+      "event_type": "analyzer_started",
+      "analyzer_name": "InjectionAnalyzer",
+      "message": "InjectionAnalyzer started",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "19ab9ae7-99ec-4e51-9570-e5b0836d15fd",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "DecisionAnalyzer",
+      "message": "DecisionAnalyzer finished \u2014 severity=MEDIUM, evidence=1, time=0ms",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "MEDIUM",
+        "confidence": 0.4,
+        "evidence_count": 1
+      }
+    },
+    {
+      "id": "2240e435-4a05-4bce-a3b5-319252459c8d",
+      "event_type": "analyzer_started",
+      "analyzer_name": "ContextAnalyzer",
+      "message": "ContextAnalyzer started",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "439368b2-3f8c-47bc-a233-e52554e2b45a",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "RiskFusionAnalyzer",
+      "message": "RiskFusionAnalyzer finished \u2014 severity=MEDIUM, evidence=2, time=0ms",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "MEDIUM",
+        "confidence": 0.4,
+        "evidence_count": 2
+      }
+    },
+    {
+      "id": "48bb2c0d-c0cf-4462-9f7e-dd30719f7aa2",
+      "event_type": "analyzer_started",
+      "analyzer_name": "DecisionAnalyzer",
+      "message": "DecisionAnalyzer started",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "49811fda-32c4-4fc9-b8f7-274a8c4f4b7e",
+      "event_type": "decision_made",
+      "analyzer_name": null,
+      "message": "Final decision: WARN (score=40, risk=MEDIUM)",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {
+        "risk": "MEDIUM",
+        "score": 40,
+        "action": "WARN",
+        "reason": "Policy 'Block Confidential Company Terms' triggered by detection type 'company_keyword'."
+      }
+    },
+    {
+      "id": "507a84df-fb45-4d6d-9754-66c21fe590d8",
+      "event_type": "analyzer_started",
+      "analyzer_name": "FileIntelAnalyzer",
+      "message": "FileIntelAnalyzer started",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "520b2ae2-69a0-4d84-9c41-f355214e04db",
+      "event_type": "investigation_end",
+      "analyzer_name": null,
+      "message": "Investigation complete \u2014 decision: WARN",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": 15.0,
+      "metadata": {
+        "decision": "WARN",
+        "risk_score": 40
+      }
+    },
+    {
+      "id": "61659bac-0ffe-46bf-9c3a-12326a8120ab",
+      "event_type": "analyzer_started",
+      "analyzer_name": "RiskFusionAnalyzer",
+      "message": "RiskFusionAnalyzer started",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "79402bf9-8c92-4288-9869-be8581726a8c",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "SecretsAnalyzer",
+      "message": "SecretsAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 0.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "7b89bfa1-4de4-4441-916e-08b7d642a8e5",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "PiiAnalyzer",
+      "message": "PiiAnalyzer finished \u2014 severity=LOW, evidence=2, time=0ms",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "LOW",
+        "confidence": 0.14,
+        "evidence_count": 2
+      }
+    },
+    {
+      "id": "852a7d16-a365-49ae-8aaa-c707e40bfb23",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "InjectionAnalyzer",
+      "message": "InjectionAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 0.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "86aedd76-09c1-4591-bf5c-836aafdce295",
+      "event_type": "analyzer_started",
+      "analyzer_name": "PiiAnalyzer",
+      "message": "PiiAnalyzer started",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "aedec23a-7367-4938-bdbc-48b842e868bc",
+      "event_type": "analyzer_started",
+      "analyzer_name": "ComplianceAnalyzer",
+      "message": "ComplianceAnalyzer started",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "b04e11d9-507f-43df-a3a8-bd83eb245469",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "ComplianceAnalyzer",
+      "message": "ComplianceAnalyzer finished \u2014 severity=HIGH, evidence=2, time=0ms",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "HIGH",
+        "confidence": 0.4,
+        "evidence_count": 2
+      }
+    },
+    {
+      "id": "b3a445de-ef19-4762-8df4-e7fd866e38e4",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "ContextAnalyzer",
+      "message": "ContextAnalyzer finished \u2014 severity=NONE, evidence=1, time=15ms",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": 15.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 1.0,
+        "evidence_count": 1
+      }
+    },
+    {
+      "id": "cc1c07d6-b652-4424-8da9-bfb47b1ab3bd",
+      "event_type": "analyzer_started",
+      "analyzer_name": "SecretsAnalyzer",
+      "message": "SecretsAnalyzer started",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "fd5a8844-863d-483a-b9a8-346abf263821",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "FileIntelAnalyzer",
+      "message": "FileIntelAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:14:17",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 1.0,
+        "evidence_count": 0
+      }
+    }
+  ]
+}

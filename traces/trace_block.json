@@ -1,0 +1,752 @@
+{
+  "scan_id": "fb25bfe9-f8f7-4dc1-8884-9308a19e2410",
+  "user_id": "06492bf7-2332-4691-a07b-c6a900e175cc",
+  "user_name": "Dev Patel",
+  "user_email": "dev.patel@acme.com",
+  "user_department": "Product",
+  "target_ai": "ChatGPT",
+  "prompt_length": 115,
+  "file_count": 0,
+  "total_analyzers": 8,
+  "analyzers_succeeded": 8,
+  "analyzers_failed": 0,
+  "analyzers_skipped": 0,
+  "risk_score": 80,
+  "severity": "CRITICAL",
+  "decision": "BLOCK",
+  "execution_time_ms": 0.0,
+  "summary": {
+    "user": {
+      "id": "06492bf7-2332-4691-a07b-c6a900e175cc",
+      "name": "Dev Patel",
+      "email": "dev.patel@acme.com"
+    },
+    "scan_id": "fb25bfe9-f8f7-4dc1-8884-9308a19e2410",
+    "decision": "BLOCK",
+    "evidence": [
+      {
+        "end": null,
+        "label": "INVESTIGATION_CONTEXT",
+        "start": null,
+        "detector": "context",
+        "location": "system",
+        "metadata": {
+          "user_id": "06492bf7-2332-4691-a07b-c6a900e175cc",
+          "target_ai": "ChatGPT",
+          "file_count": 0,
+          "file_names": [],
+          "user_email": "dev.patel@acme.com",
+          "prompt_length": 115
+        },
+        "severity": "NONE",
+        "confidence": 1.0,
+        "value_preview": "user=dev.patel@acme.com | target=ChatGPT | files=0"
+      },
+      {
+        "end": 61,
+        "label": "COMPANY_KEYWORD",
+        "start": 49,
+        "detector": "company_keyword",
+        "location": "prompt",
+        "metadata": {},
+        "severity": "CRITICAL",
+        "confidence": 1.0,
+        "value_preview": "Confidential"
+      },
+      {
+        "end": 15,
+        "label": "COMPANY_KEYWORD",
+        "start": 0,
+        "detector": "company_keyword",
+        "location": "prompt",
+        "metadata": {},
+        "severity": "CRITICAL",
+        "confidence": 1.0,
+        "value_preview": "Project Phoenix"
+      },
+      {
+        "end": 27,
+        "label": "COMPANY_KEYWORD",
+        "start": 16,
+        "detector": "company_keyword",
+        "location": "prompt",
+        "metadata": {},
+        "severity": "CRITICAL",
+        "confidence": 1.0,
+        "value_preview": "Revenue2026"
+      },
+      {
+        "end": 78,
+        "label": "COMPANY_KEYWORD",
+        "start": 66,
+        "detector": "company_keyword",
+        "location": "prompt",
+        "metadata": {},
+        "severity": "CRITICAL",
+        "confidence": 1.0,
+        "value_preview": "InternalOnly"
+      },
+      {
+        "end": null,
+        "label": "RISK_CONTRIBUTION",
+        "start": null,
+        "detector": "risk_fusion",
+        "location": "risk_engine",
+        "metadata": {
+          "weight": 0.8,
+          "analyzer": "Compliance Agent",
+          "raw_score": 100,
+          "contribution": 80.0
+        },
+        "severity": "CRITICAL",
+        "confidence": 0.2,
+        "value_preview": "Compliance Agent: raw=100 \u00d7 weight=0.8 = 80.0"
+      },
+      {
+        "end": null,
+        "label": "FINAL_DECISION",
+        "start": null,
+        "detector": "decision",
+        "location": "decision_engine",
+        "metadata": {
+          "risk": "CRITICAL",
+          "score": 80,
+          "action": "BLOCK",
+          "reason": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+          "policy_name": null,
+          "policy_triggered": false,
+          "triggered_rules_count": 1
+        },
+        "severity": "CRITICAL",
+        "confidence": 1.0,
+        "value_preview": "BLOCK | risk=CRITICAL | score=80"
+      }
+    ],
+    "analyzers": [
+      {
+        "name": "Context Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Context established: user=dev.patel@acme.com, target=ChatGPT, prompt_length=115, files=0",
+        "severity": "NONE",
+        "confidence": 1.0,
+        "internal_name": "ContextAnalyzer",
+        "evidence_count": 1,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "File Intelligence Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "No files uploaded \u2014 file analysis skipped.",
+        "severity": "NONE",
+        "confidence": 1.0,
+        "internal_name": "FileIntelAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "PII Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "PII Agent: No issues found.",
+        "severity": "NONE",
+        "confidence": 0.0,
+        "internal_name": "PiiAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Secrets Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Secrets Agent: No issues found.",
+        "severity": "NONE",
+        "confidence": 0.0,
+        "internal_name": "SecretsAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Prompt Injection Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Prompt Injection Agent: No issues found.",
+        "severity": "NONE",
+        "confidence": 0.0,
+        "internal_name": "InjectionAnalyzer",
+        "evidence_count": 0,
+        "findings_count": 0,
+        "recommendation": "ALLOW",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Compliance Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Company keywords detected. No policies triggered.",
+        "severity": "CRITICAL",
+        "confidence": 1.0,
+        "internal_name": "ComplianceAnalyzer",
+        "evidence_count": 4,
+        "findings_count": 1,
+        "recommendation": "BLOCK",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Risk Fusion Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+        "severity": "CRITICAL",
+        "confidence": 0.8,
+        "internal_name": "RiskFusionAnalyzer",
+        "evidence_count": 1,
+        "findings_count": 1,
+        "recommendation": "BLOCK",
+        "execution_time_ms": 0.0
+      },
+      {
+        "name": "Decision Agent",
+        "error": null,
+        "status": "SUCCESS",
+        "summary": "Decision: BLOCK (risk=CRITICAL, score=80). Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+        "severity": "CRITICAL",
+        "confidence": 0.8,
+        "internal_name": "DecisionAnalyzer",
+        "evidence_count": 1,
+        "findings_count": 1,
+        "recommendation": "BLOCK",
+        "execution_time_ms": 0.0
+      }
+    ],
+    "reasoning": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+    "target_ai": "ChatGPT",
+    "file_count": 0,
+    "risk_level": "CRITICAL",
+    "risk_score": 80,
+    "top_findings": [
+      {
+        "score": 100,
+        "reason": "Company-sensitive terms found: Confidential, InternalOnly, Project Phoenix, Revenue2026.",
+        "detector": "company_keyword",
+        "severity": "CRITICAL"
+      },
+      {
+        "score": 80,
+        "reason": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+        "detector": "risk_fusion",
+        "severity": "CRITICAL"
+      },
+      {
+        "score": 80,
+        "reason": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+        "detector": "decision",
+        "severity": "CRITICAL"
+      }
+    ],
+    "file_findings": [],
+    "timeline_events": 19,
+    "overall_confidence": 0.575,
+    "total_execution_ms": 0.0
+  },
+  "created_at": "2026-08-05T17:41:13",
+  "analyzer_execution_order": [
+    "ContextAnalyzer",
+    "FileIntelAnalyzer",
+    "PiiAnalyzer",
+    "SecretsAnalyzer",
+    "InjectionAnalyzer",
+    "ComplianceAnalyzer",
+    "RiskFusionAnalyzer",
+    "DecisionAnalyzer"
+  ],
+  "agent_executions": [
+    {
+      "id": "0c51621c-b2f3-4b6f-8433-a0d709ac158d",
+      "agent_name": "ComplianceAnalyzer",
+      "display_name": "Compliance Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 1.0,
+      "severity": "CRITICAL",
+      "recommendation": "BLOCK",
+      "summary": "Company keywords detected. No policies triggered.",
+      "error": null,
+      "findings": [
+        {
+          "score": 100,
+          "reason": "Company-sensitive terms found: Confidential, InternalOnly, Project Phoenix, Revenue2026.",
+          "matches": [
+            {
+              "end": 61,
+              "label": "COMPANY_KEYWORD",
+              "start": 49,
+              "value_preview": "Confidential"
+            },
+            {
+              "end": 15,
+              "label": "COMPANY_KEYWORD",
+              "start": 0,
+              "value_preview": "Project Phoenix"
+            },
+            {
+              "end": 27,
+              "label": "COMPANY_KEYWORD",
+              "start": 16,
+              "value_preview": "Revenue2026"
+            },
+            {
+              "end": 78,
+              "label": "COMPANY_KEYWORD",
+              "start": 66,
+              "value_preview": "InternalOnly"
+            }
+          ],
+          "detector": "company_keyword",
+          "severity": "CRITICAL"
+        }
+      ],
+      "evidence": [
+        {
+          "end": 61,
+          "label": "COMPANY_KEYWORD",
+          "start": 49,
+          "detector": "company_keyword",
+          "location": "prompt",
+          "metadata": {},
+          "severity": "CRITICAL",
+          "confidence": 1.0,
+          "value_preview": "Confidential"
+        },
+        {
+          "end": 15,
+          "label": "COMPANY_KEYWORD",
+          "start": 0,
+          "detector": "company_keyword",
+          "location": "prompt",
+          "metadata": {},
+          "severity": "CRITICAL",
+          "confidence": 1.0,
+          "value_preview": "Project Phoenix"
+        },
+        {
+          "end": 27,
+          "label": "COMPANY_KEYWORD",
+          "start": 16,
+          "detector": "company_keyword",
+          "location": "prompt",
+          "metadata": {},
+          "severity": "CRITICAL",
+          "confidence": 1.0,
+          "value_preview": "Revenue2026"
+        },
+        {
+          "end": 78,
+          "label": "COMPANY_KEYWORD",
+          "start": 66,
+          "detector": "company_keyword",
+          "location": "prompt",
+          "metadata": {},
+          "severity": "CRITICAL",
+          "confidence": 1.0,
+          "value_preview": "InternalOnly"
+        }
+      ]
+    },
+    {
+      "id": "18500727-104c-4e46-803a-ae354fb668e1",
+      "agent_name": "DecisionAnalyzer",
+      "display_name": "Decision Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.8,
+      "severity": "CRITICAL",
+      "recommendation": "BLOCK",
+      "summary": "Decision: BLOCK (risk=CRITICAL, score=80). Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+      "error": null,
+      "findings": [
+        {
+          "score": 80,
+          "reason": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+          "matches": [],
+          "detector": "decision",
+          "severity": "CRITICAL"
+        }
+      ],
+      "evidence": [
+        {
+          "end": null,
+          "label": "FINAL_DECISION",
+          "start": null,
+          "detector": "decision",
+          "location": "decision_engine",
+          "metadata": {
+            "risk": "CRITICAL",
+            "score": 80,
+            "action": "BLOCK",
+            "reason": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+            "policy_name": null,
+            "policy_triggered": false,
+            "triggered_rules_count": 1
+          },
+          "severity": "CRITICAL",
+          "confidence": 1.0,
+          "value_preview": "BLOCK | risk=CRITICAL | score=80"
+        }
+      ]
+    },
+    {
+      "id": "2eef4e97-2d2c-4769-8653-2ffd3989a3eb",
+      "agent_name": "InjectionAnalyzer",
+      "display_name": "Prompt Injection Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Prompt Injection Agent: No issues found.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "2f256952-ae89-4604-a471-67842641b2e4",
+      "agent_name": "PiiAnalyzer",
+      "display_name": "PII Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "PII Agent: No issues found.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "3e7b1c71-af36-4a36-9315-3102867d9e6b",
+      "agent_name": "ContextAnalyzer",
+      "display_name": "Context Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Context established: user=dev.patel@acme.com, target=ChatGPT, prompt_length=115, files=0",
+      "error": null,
+      "findings": [],
+      "evidence": [
+        {
+          "end": null,
+          "label": "INVESTIGATION_CONTEXT",
+          "start": null,
+          "detector": "context",
+          "location": "system",
+          "metadata": {
+            "user_id": "06492bf7-2332-4691-a07b-c6a900e175cc",
+            "target_ai": "ChatGPT",
+            "file_count": 0,
+            "file_names": [],
+            "user_email": "dev.patel@acme.com",
+            "prompt_length": 115
+          },
+          "severity": "NONE",
+          "confidence": 1.0,
+          "value_preview": "user=dev.patel@acme.com | target=ChatGPT | files=0"
+        }
+      ]
+    },
+    {
+      "id": "6cb0aaed-6437-4c22-a216-0be2664d0db3",
+      "agent_name": "SecretsAnalyzer",
+      "display_name": "Secrets Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Secrets Agent: No issues found.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "9f855a70-d019-4f4e-8447-8cab73bf7b29",
+      "agent_name": "RiskFusionAnalyzer",
+      "display_name": "Risk Fusion Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 0.8,
+      "severity": "CRITICAL",
+      "recommendation": "BLOCK",
+      "summary": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+      "error": null,
+      "findings": [
+        {
+          "score": 80,
+          "reason": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent.",
+          "matches": [],
+          "detector": "risk_fusion",
+          "severity": "CRITICAL"
+        }
+      ],
+      "evidence": [
+        {
+          "end": null,
+          "label": "RISK_CONTRIBUTION",
+          "start": null,
+          "detector": "risk_fusion",
+          "location": "risk_engine",
+          "metadata": {
+            "weight": 0.8,
+            "analyzer": "Compliance Agent",
+            "raw_score": 100,
+            "contribution": 80.0
+          },
+          "severity": "CRITICAL",
+          "confidence": 0.2,
+          "value_preview": "Compliance Agent: raw=100 \u00d7 weight=0.8 = 80.0"
+        }
+      ]
+    },
+    {
+      "id": "d4c059d4-c345-4d42-9841-ee1b45f94c1f",
+      "agent_name": "FileIntelAnalyzer",
+      "display_name": "File Intelligence Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 0.0,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "No files uploaded \u2014 file analysis skipped.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    }
+  ],
+  "timeline": [
+    {
+      "id": "11dfee5f-3faf-4145-b37d-ee2860bb32f4",
+      "event_type": "investigation_start",
+      "analyzer_name": null,
+      "message": "Investigation started for user dev.patel@acme.com on ChatGPT",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {
+        "scan_id": "fb25bfe9-f8f7-4dc1-8884-9308a19e2410",
+        "file_count": 0
+      }
+    },
+    {
+      "id": "246dc31f-e1f7-4a8b-9333-9c60923d4e7c",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "ComplianceAnalyzer",
+      "message": "ComplianceAnalyzer finished \u2014 severity=CRITICAL, evidence=4, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "CRITICAL",
+        "confidence": 1.0,
+        "evidence_count": 4
+      }
+    },
+    {
+      "id": "39f60cee-446a-4190-9a0b-ecb27e04a657",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "RiskFusionAnalyzer",
+      "message": "RiskFusionAnalyzer finished \u2014 severity=CRITICAL, evidence=1, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "CRITICAL",
+        "confidence": 0.8,
+        "evidence_count": 1
+      }
+    },
+    {
+      "id": "3bb994a3-5fa4-49b8-a728-b9d127ea9963",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "SecretsAnalyzer",
+      "message": "SecretsAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 0.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "4a6b5364-c050-4b43-914a-5414993a8624",
+      "event_type": "analyzer_started",
+      "analyzer_name": "SecretsAnalyzer",
+      "message": "SecretsAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "4ebbd4ba-2bbc-4761-8a63-7d4653051495",
+      "event_type": "analyzer_started",
+      "analyzer_name": "PiiAnalyzer",
+      "message": "PiiAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "588bf173-82e7-4801-a19f-94aff826d681",
+      "event_type": "decision_made",
+      "analyzer_name": null,
+      "message": "Final decision: BLOCK (score=80, risk=CRITICAL)",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {
+        "risk": "CRITICAL",
+        "score": 80,
+        "action": "BLOCK",
+        "reason": "Weighted risk score: 80/100 (severity=CRITICAL). Top contributors: Compliance Agent."
+      }
+    },
+    {
+      "id": "6d1a7243-c030-48c3-9618-87e15cdfe8ef",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "ContextAnalyzer",
+      "message": "ContextAnalyzer finished \u2014 severity=NONE, evidence=1, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 1.0,
+        "evidence_count": 1
+      }
+    },
+    {
+      "id": "73732961-476f-4af6-9c0d-a9a61bca533a",
+      "event_type": "analyzer_started",
+      "analyzer_name": "ComplianceAnalyzer",
+      "message": "ComplianceAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "74be1126-816e-44d6-845e-800fe86a09ee",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "DecisionAnalyzer",
+      "message": "DecisionAnalyzer finished \u2014 severity=CRITICAL, evidence=1, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "CRITICAL",
+        "confidence": 0.8,
+        "evidence_count": 1
+      }
+    },
+    {
+      "id": "9caf3dd7-9493-42db-b185-c62c1bdfe8cf",
+      "event_type": "analyzer_started",
+      "analyzer_name": "FileIntelAnalyzer",
+      "message": "FileIntelAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "9dfc2e7a-a0f4-4945-b633-97f86694663b",
+      "event_type": "analyzer_started",
+      "analyzer_name": "InjectionAnalyzer",
+      "message": "InjectionAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "9ef529d2-67fa-4273-9c65-1726c13c7399",
+      "event_type": "analyzer_started",
+      "analyzer_name": "RiskFusionAnalyzer",
+      "message": "RiskFusionAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "a7c2fb43-c297-4139-b07b-6201972ecb7e",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "FileIntelAnalyzer",
+      "message": "FileIntelAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 1.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "b418cd46-5e18-4c78-8c3c-fead09acee7a",
+      "event_type": "analyzer_started",
+      "analyzer_name": "ContextAnalyzer",
+      "message": "ContextAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    },
+    {
+      "id": "bc85d4dd-b015-4db5-a15e-321e529b55b4",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "PiiAnalyzer",
+      "message": "PiiAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 0.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "cd1a5eb6-9b52-4106-b48a-b2b429cde43f",
+      "event_type": "investigation_end",
+      "analyzer_name": null,
+      "message": "Investigation complete \u2014 decision: BLOCK",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "decision": "BLOCK",
+        "risk_score": 80
+      }
+    },
+    {
+      "id": "e198a9e6-b606-4001-b40d-5a026b7435cc",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "InjectionAnalyzer",
+      "message": "InjectionAnalyzer finished \u2014 severity=NONE, evidence=0, time=0ms",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": 0.0,
+      "metadata": {
+        "severity": "NONE",
+        "confidence": 0.0,
+        "evidence_count": 0
+      }
+    },
+    {
+      "id": "e93cd609-b005-458d-b2ac-9f94662d32b3",
+      "event_type": "analyzer_started",
+      "analyzer_name": "DecisionAnalyzer",
+      "message": "DecisionAnalyzer started",
+      "timestamp": "2026-08-05T17:41:13",
+      "duration_ms": null,
+      "metadata": {}
+    }
+  ]
+}

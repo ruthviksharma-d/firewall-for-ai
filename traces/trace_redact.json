@@ -1,0 +1,198 @@
+{
+  "scan_id": "sc_07724426758a",
+  "user_id": "usr_employee_001",
+  "user_name": "Priya Sharma",
+  "user_email": "priya.sharma@acme.com",
+  "user_department": "Finance",
+  "target_ai": "Claude",
+  "prompt_length": 110,
+  "file_count": 0,
+  "total_analyzers": 8,
+  "analyzers_succeeded": 8,
+  "analyzers_failed": 0,
+  "analyzers_skipped": 0,
+  "risk_score": 55,
+  "severity": "HIGH",
+  "decision": "REDACT",
+  "execution_time_ms": 118.5,
+  "summary": {
+    "overall_score": 55,
+    "overall_severity": "HIGH",
+    "decision": "REDACT",
+    "reasoning": "Redacted: Prompt contains sensitive PII (customer email and phone number)."
+  },
+  "created_at": "2026-08-05T17:41:33.510986+00:00",
+  "analyzer_execution_order": [
+    "ContextAnalyzer",
+    "FileIntelAnalyzer",
+    "PiiAnalyzer",
+    "SecretsAnalyzer",
+    "InjectionAnalyzer",
+    "ComplianceAnalyzer",
+    "RiskFusionAnalyzer",
+    "DecisionAnalyzer"
+  ],
+  "agent_executions": [
+    {
+      "id": "07c96fbf-cdef-44bd-a24d-54e3a7ffc6f4",
+      "agent_name": "ContextAnalyzer",
+      "display_name": "Context Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 4.2,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "Context extracted for user priya.sharma@acme.com on Claude.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "adb3f643-b834-4aee-a6b2-80c5282cbffe",
+      "agent_name": "FileIntelAnalyzer",
+      "display_name": "File Intel Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 3.1,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "No files attached \u2014 file analysis skipped.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "1faf6a3a-2f8c-4bf1-81fd-fb66c2401b6c",
+      "agent_name": "PiiAnalyzer",
+      "display_name": "PII Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 42.8,
+      "confidence": 0.92,
+      "severity": "HIGH",
+      "recommendation": "REDACT",
+      "summary": "Detected 2 PII items: Email and Phone Number.",
+      "error": null,
+      "findings": [
+        {
+          "category": "pii",
+          "detector": "presidio",
+          "entity": "EMAIL_ADDRESS",
+          "value_preview": "alice.smith@acme.com",
+          "severity": "HIGH"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "EMAIL_ADDRESS",
+          "value_preview": "alice.smith@acme.com",
+          "confidence": 0.95,
+          "location": "prompt:L1:C45",
+          "detector": "presidio",
+          "severity": "HIGH",
+          "start": 45,
+          "end": 65,
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "9e4bf07d-fdf7-4e4e-910b-ff24f5ac3871",
+      "agent_name": "SecretsAnalyzer",
+      "display_name": "Secrets Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 18.3,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "No credentials or secrets detected.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "4ee5f469-ee1b-4419-9d00-487c26e60d6c",
+      "agent_name": "InjectionAnalyzer",
+      "display_name": "Injection Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 15.6,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "No prompt injection patterns detected.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "e19e665e-8b3c-4994-aa5e-c893cfa68ce3",
+      "agent_name": "ComplianceAnalyzer",
+      "display_name": "Compliance Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 12.1,
+      "confidence": 1.0,
+      "severity": "NONE",
+      "recommendation": "ALLOW",
+      "summary": "No policy violations or company keyword hits.",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "4cbe1bb2-e9ef-4a42-aed2-9347e8051060",
+      "agent_name": "RiskFusionAnalyzer",
+      "display_name": "Risk Fusion Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 8.4,
+      "confidence": 0.92,
+      "severity": "HIGH",
+      "recommendation": "REDACT",
+      "summary": "Aggregated risk score: 55/100 (HIGH).",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    },
+    {
+      "id": "7dcb3e23-fbc8-47dc-9db7-4435f3acaabe",
+      "agent_name": "DecisionAnalyzer",
+      "display_name": "Decision Agent",
+      "status": "SUCCESS",
+      "execution_time_ms": 4.0,
+      "confidence": 1.0,
+      "severity": "HIGH",
+      "recommendation": "REDACT",
+      "summary": "Decision REDACT issued based on Policy #4 (Redact PII).",
+      "error": null,
+      "findings": [],
+      "evidence": []
+    }
+  ],
+  "timeline": [
+    {
+      "id": "134fa0d0-6c6c-4197-811a-93435e573d4f",
+      "event_type": "investigation_start",
+      "analyzer_name": null,
+      "message": "Mutagent multi-agent investigation started for Claude prompt.",
+      "timestamp": "2026-08-05T17:41:33.510986+00:00",
+      "duration_ms": 0.0,
+      "metadata": {}
+    },
+    {
+      "id": "2da19571-759b-40d1-8d00-a0751e335d2b",
+      "event_type": "analyzer_finished",
+      "analyzer_name": "PiiAnalyzer",
+      "message": "PiiAnalyzer completed in 42.8ms \u2014 found 2 PII entities.",
+      "timestamp": "2026-08-05T17:41:33.510986+00:00",
+      "duration_ms": 42.8,
+      "metadata": {}
+    },
+    {
+      "id": "e8e9a39c-c93f-4bc0-b95e-d846a3e2a5d7",
+      "event_type": "decision_made",
+      "analyzer_name": "DecisionAnalyzer",
+      "message": "Final decision REDACT issued with overall risk score 55/100.",
+      "timestamp": "2026-08-05T17:41:33.510986+00:00",
+      "duration_ms": 4.0,
+      "metadata": {}
+    }
+  ]
+}
